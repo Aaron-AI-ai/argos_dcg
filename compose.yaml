@@ -1,0 +1,138 @@
+x-argos-common: &argos-common
+  image: argos-dcg-poc:0.1.0
+  env_file:
+    - path: ${ARGOS_ENV_FILE:-.env}
+      required: true
+  environment:
+    ARGOS_ENVIRONMENT: development
+    ARGOS_CONFIG_PATH: /app/config/default.toml
+    ARGOS_DATABASE_PATH: /var/lib/argos/argos.db
+    ARGOS_ALLOW_DEVELOPMENT_AUTH: "true"
+    ARGOS_ENCRYPTION_KEY: ${ARGOS_ENCRYPTION_KEY:?Set ARGOS_ENCRYPTION_KEY in .env}
+  volumes:
+    - argos_data:/var/lib/argos
+  read_only: true
+  init: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001,mode=1770
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "10"
+
+services:
+  migrate:
+    <<: *argos-common
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command:
+      - /app/.venv/bin/argos
+      - migrate
+    restart: "no"
+    network_mode: none
+
+  worker:
+    <<: *argos-common
+    command:
+      - /app/.venv/bin/argos-worker
+      - --idle-seconds
+      - "2"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks:
+      - worker_egress
+    healthcheck:
+      test:
+        - CMD
+        - /app/.venv/bin/argos
+        - health
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  web:
+    <<: *argos-common
+    command:
+      - /app/.venv/bin/streamlit
+      - run
+      - streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks:
+      - frontend
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3).read()
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  proxy:
+    image: argos-dcg-proxy:1.31.3-poc
+    build:
+      context: .
+      dockerfile: deploy/docker/Nginx.Dockerfile
+    user: "101:101"
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - 127.0.0.1:${ARGOS_WEB_PORT:-8501}:8080
+    volumes:
+      - ./deploy/docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    read_only: true
+    init: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,uid=101,gid=101,mode=0750
+    restart: unless-stopped
+    networks:
+      - frontend
+      - ingress
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:8080/_stcore/health
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "10"
+
+volumes:
+  argos_data:
+
+networks:
+  frontend:
+    internal: true
+  ingress:
+  worker_egress:

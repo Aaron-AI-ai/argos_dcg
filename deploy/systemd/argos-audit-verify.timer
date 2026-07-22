@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify Argos DCG audit chain regularly
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=5m
+Unit=argos-audit-verify.service
+
+[Install]
+WantedBy=timers.target

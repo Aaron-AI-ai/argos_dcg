@@ -1,0 +1,12 @@
+[
+  {
+    "market": "KRW-USDT",
+    "candle_date_time_utc": "2026-01-01T00:00:00",
+    "opening_price": 1460.0,
+    "high_price": 1462.0,
+    "low_price": 1459.5,
+    "trade_price": 1460.5,
+    "candle_acc_trade_volume": 1024.25,
+    "unit": 1
+  }
+]

@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "argos-dcg"
+version = "0.1.0"
+description = "Explainable digital-asset market surveillance and evidence reporting"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { text = "Proprietary" }
+authors = [{ name = "Argos DCG" }]
+dependencies = [
+  "authlib>=1.4,<2",
+  "cryptography>=48.0.1,<49",
+  "httpx>=0.28,<1",
+  "pandas>=2.2,<4",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "streamlit>=1.45,<2",
+]
+
+[project.scripts]
+argos = "argos_dcg.cli.main:main"
+argos-worker = "argos_dcg.worker.main:main"
+
+[dependency-groups]
+dev = [
+  "cyclonedx-bom>=7,<8",
+  "hypothesis>=6.120,<7",
+  "mypy>=1.14,<2",
+  "pandas-stubs>=2.2,<3",
+  "pip-audit>=2.7,<3",
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=0.25,<2",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/argos_dcg"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers -ra"
+asyncio_mode = "strict"
+testpaths = ["tests"]
+markers = [
+  "integration: local integration tests",
+  "performance: scalable reference-host performance tests",
+  "ui: Streamlit AppTest tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["argos_dcg"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 85
+exclude_also = [
+  "if TYPE_CHECKING:",
+  "if __name__ == .__main__.:",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "ASYNC", "RUF"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106", "S311"]
+# Dynamic identifiers are selected from local hard-coded allowlists; all values are bound.
+"src/argos_dcg/adapters/storage/sqlite.py" = ["S608"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["src/argos_dcg"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+warn_required_dynamic_aliases = true

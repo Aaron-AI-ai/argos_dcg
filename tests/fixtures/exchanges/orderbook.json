@@ -1,0 +1,22 @@
+[
+  {
+    "market": "KRW-USDT",
+    "timestamp": 1767225600000,
+    "total_ask_size": 30.0,
+    "total_bid_size": 25.0,
+    "orderbook_units": [
+      {
+        "ask_price": 1461.0,
+        "bid_price": 1460.0,
+        "ask_size": 10.0,
+        "bid_size": 12.0
+      },
+      {
+        "ask_price": 1462.0,
+        "bid_price": 1459.0,
+        "ask_size": 20.0,
+        "bid_size": 13.0
+      }
+    ]
+  }
+]

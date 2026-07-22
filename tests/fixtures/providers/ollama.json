@@ -1,0 +1,8 @@
+{
+  "model": "test-model",
+  "message": {
+    "role": "assistant",
+    "content": "{\"proposed_status\":\"suspicious\",\"confidence\":0.81,\"rationale\":\"거래량과 가격 변화가 동시에 확대되었습니다.\",\"hypotheses\":[\"외부 공지 영향 가능성\"],\"counter_signals\":[\"호가 스프레드는 안정적\"],\"evidence_queries\":[\"USDT exchange notice\"]}"
+  },
+  "done": true
+}

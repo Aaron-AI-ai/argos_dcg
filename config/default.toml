@@ -1,0 +1,33 @@
+[runtime]
+environment = "development"
+timezone = "Asia/Seoul"
+
+[storage]
+database_path = ".data/argos.db"
+raw_retention_days = 90
+capacity_warning_percent = 80
+
+[security]
+allow_development_auth = true
+trusted_proxy = false
+allowed_oidc_subjects = []
+admin_groups = ["argos-admin"]
+
+[collection]
+poll_interval_seconds = 60
+maximum_markets = 20
+stablecoins = ["USDT", "USDC"]
+
+[detection]
+current_window_minutes = 5
+baseline_window_minutes = 60
+minimum_baseline_observations = 30
+minimum_available_weight = "0.60"
+candidate_threshold = "0.65"
+high_threshold = "0.80"
+
+[providers]
+attempt_timeout_seconds = 30
+maximum_attempts = 3
+evidence_results = 5
+llm_order = []

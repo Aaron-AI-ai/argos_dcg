@@ -1,0 +1,22 @@
+[
+  {
+    "market": "KRW-USDT",
+    "trade_date_utc": "2026-01-01",
+    "trade_time_utc": "00:00:00",
+    "timestamp": 1767225600000,
+    "trade_price": 1460.5,
+    "trade_volume": 20.25,
+    "ask_bid": "BID",
+    "sequential_id": 1767225600000001
+  },
+  {
+    "market": "KRW-USDT",
+    "trade_date_utc": "2025-12-31",
+    "trade_time_utc": "23:59:59",
+    "timestamp": 1767225599000,
+    "trade_price": 1460.0,
+    "trade_volume": 10.0,
+    "ask_bid": "ASK",
+    "sequential_id": 1767225599000001
+  }
+]

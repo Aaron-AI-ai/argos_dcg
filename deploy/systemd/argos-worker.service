@@ -1,0 +1,39 @@
+[Unit]
+Description=Argos DCG durable collection and analysis worker
+Requires=argos-migrate.service
+After=network-online.target argos-migrate.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=argos
+Group=argos
+WorkingDirectory=/opt/argos-dcg/current
+EnvironmentFile=/etc/argos-dcg/worker.env
+ExecStart=/opt/argos-dcg/current/.venv/bin/argos-worker --idle-seconds 2
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=60s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/argos-dcg /run/argos-dcg
+RuntimeDirectory=argos-dcg
+RuntimeDirectoryMode=0700
+MemoryMax=4G
+TasksMax=256
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

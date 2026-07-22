@@ -1,0 +1,12 @@
+[
+  {
+    "market": "KRW-USDT",
+    "korean_name": "테더",
+    "english_name": "Tether"
+  },
+  {
+    "market": "KRW-USDC",
+    "korean_name": "유에스디코인",
+    "english_name": "USD Coin"
+  }
+]
