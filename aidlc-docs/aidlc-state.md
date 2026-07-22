@@ -56,13 +56,16 @@
 - [x] Build and Test - images built, 94 tests passed and runtime/security smoke completed
 - [x] Runtime Start - local Compose stack active; migration exited 0 and web, worker and proxy are healthy
 
+### SOURCE CONTROL
+- [x] Initial Publication - commit `385268b` pushed to `origin/main`
+
 ## Execution Plan Summary
 - **Risk Level**: High
 - **Future Stage Types to Execute**: Application Design, Units Generation, Functional Design, NFR Requirements, NFR Design, selective Infrastructure Design, Code Generation, Build and Test
 - **Stages Skipped**: Reverse Engineering only; workspace is greenfield
 - **Unit of Work**: Argos DCG Application, one modular-monolith unit
 - **Logical Modules**: Foundation and Storage, Market Ingestion, Analysis Agent, Web and Operations
-- **Current Status**: Core implementation complete and the local Docker PoC is running on loopback port 8501; Operations remains a production-deployment placeholder
+- **Current Status**: Core implementation is published to `origin/main` and the local Docker PoC is running on loopback port 8501; Operations remains a production-deployment placeholder
 
 ## Decision Record
 - Recommended extension selections were accepted through the user's `A` response and the instruction to let the AI answer AI-DLC questions.
@@ -76,4 +79,5 @@
 - Docker PoC Infrastructure Design was approved under delegated authority with loopback proxy ingress, separate web/worker/migration services and named-volume SQLite.
 - Docker PoC Build and Test replaced the initially evaluated Caddy PoC proxy after nine fixable High findings; the final pinned Nginx proxy and application image both have zero fixable Critical/High Trivy findings.
 - The user authorized local runtime startup. A git-ignored mode-600 `.env` with a fresh local encryption key was created, and the Compose stack passed proxy HTTP and application integrity health checks.
+- The user authorized source-control publication. Initial commit `385268b` was pushed to the previously empty `origin/main`; runtime secrets and generated data remained excluded.
 - Production release remains conditional on the documented reference-host performance profile, staging provider-latency benchmark and target-host Caddy/systemd validation.
